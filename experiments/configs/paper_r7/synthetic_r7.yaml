@@ -1,0 +1,26 @@
+# Round-7 synthetic: TIDES robustness variants on the same 192 cells (round-5 references reused).
+#   b  : emission gate b >= b_min at either step end (round 6 evaluated it at the step start only,
+#        which suppresses every event of an actor entering an empty pixel in actor_only cells)
+#   n  : emission gate off (b_min = 0): TIDES suppresses events where the accumulated opacity b < 1e-3;
+#        actor_only cells have many reference events in such nearly empty pixels (faint actor tails over
+#        the black background), so this isolates the effect of that design choice
+#   nc : n + catch-up of crossings the linear prediction missed but the next render reveals
+# The round-6 TIDES rows are kept and reported next to these (no row is replaced).
+protocol_version: paper-r7-synthetic-v1
+output_root: outputs/synthetic/r7
+inference_config: configs/inference_r5.yaml
+reference: {dt: 3.90625e-6, phase: 0.5}
+tolerances: [5.0e-6, 1.0e-5, 3.125e-5, 6.25e-5]
+main:
+  scenes: ['011', '024', '032', '058', '068', '086', '095', '120']
+  windows: [w0, w1, w2, w3]
+  modes: [actor_only, ego_only, ego_actor]
+  resolutions: [128x96, 346x260]
+  duration: null
+  reference_from: outputs/synthetic/r5/main
+  variants: [tidesb_16000, tidesn_16000, tidesnc_16000, tidesqn_16000, tidesadaptn_16000]
+summary_merge:
+  - {exp: main, root: outputs/synthetic/r5/main}
+  - {exp: main, root: outputs/synthetic/r6/main}
+  - {exp: frontier, root: outputs/synthetic/r6/frontier}
+  - {exp: ablation, root: outputs/synthetic/r5/ablation}

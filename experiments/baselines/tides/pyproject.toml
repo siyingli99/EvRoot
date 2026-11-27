@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tides-sim"
+version = "0.1.0"
+description = "Re-implementation of the TIDES event generator (arXiv:2606.02058) on a shared continuous-time renderer"
+requires-python = ">=3.9"
+
+[tool.setuptools]
+packages = ["tides_sim"]

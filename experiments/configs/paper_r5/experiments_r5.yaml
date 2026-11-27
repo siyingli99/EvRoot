@@ -1,0 +1,215 @@
+# Round-5 experiment registry (used by run_long_benchmark.py and the frozen downstream pipeline).
+protocol_version: paper-r5-v1
+seed: 42
+method_config: experiments/configs/paper_r5/method_r5.yaml
+output_root: outputs/experiments_r5
+downstream_config: experiments/configs/paper_r5/downstream_frozen.yaml
+datasets:
+  pandaset:
+    scenes:
+    - '011'
+    - '024'
+    - '032'
+    - 058
+    - 068
+    - 086
+    - 095
+    - '120'
+    development:
+    - 095
+    validation:
+    - '011'
+    - 058
+    test:
+    - '024'
+    - '032'
+    - 068
+    - 086
+    - '120'
+    checkpoint_pattern: data/checkpoints/pandaset/{scene}/model.pth
+    trajectory_pattern: data/trajectories/pandaset/{scene}
+    subset_pattern: data/subsets/pandaset/{scene}/benchmark
+  nuscenes:
+    scenes:
+    - '025'
+    - '034'
+    - '050'
+    - 088
+    - '176'
+    - '189'
+    - '300'
+    - '407'
+    checkpoint_pattern: data/checkpoints/nuscenes/{scene}/model.pth
+    trajectory_pattern: data/trajectories/nuscenes/{scene}
+    trajectories_packaged: true
+  m3ed:
+    source: https://m3ed.io/
+    calibration:
+    - car_urban_day_penno_small_loop
+    validation: []
+    test:
+    - car_urban_day_rittenhouse
+    - car_urban_day_horse
+    raw_pattern: data/raw/m3ed/{sequence}/{sequence}_data.h5
+    pose_pattern: data/raw/m3ed/{sequence}/{sequence}_pose_gt.h5
+short_benchmark:
+  manifest: experiments/configs/benchmark_manifest.yaml
+  duration: 0.02
+  modes:
+  - actor_only
+  - ego_only
+  - ego_actor
+  resolutions:
+  - name: low
+    width: 128
+    height: 96
+  - name: davis346
+    width: 346
+    height: 260
+  oracle_dt: 3.125e-05
+  tolerances:
+  - 3.125e-05
+  - 6.25e-05
+  - 0.000125
+  - 0.00025
+  - 0.0005
+  voxel_bins: 10
+methods:
+  street_event_gs:
+    enabled: true
+  rgb_threshold:
+    enabled: true
+    frame_rates:
+    - 500
+    - 1000
+    - 2000
+    - 4000
+    - 8000
+    - 16000
+  fixed_euler:
+    enabled: true
+    steps:
+    - 0.0005
+    - 0.00025
+    - 0.000125
+    - 6.25e-05
+    - 3.125e-05
+  fixed_hermite:
+    enabled: true
+    steps:
+    - 0.0005
+    - 0.00025
+    - 0.000125
+    - 6.25e-05
+    - 3.125e-05
+  v2e:
+    enabled: true
+    frame_rates:
+    - 1000
+    - 4000
+    ideal_no_noise: true
+  v2ce:
+    enabled: true
+    frame_rates:
+    - 1000
+    repository: third_party/V2CE-Toolbox
+    python: third_party/envs/v2ce/bin/python
+    weight: third_party/V2CE-Toolbox/weights/v2ce_3d.pt
+  esim:
+    enabled: true
+    frame_rates:
+    - 1000
+    - 4000
+    repository: third_party/rpg_vid2e
+    python: third_party/envs/esim/bin/python
+ablations:
+  scenes:
+  - 095
+  - '011'
+  - 058
+  resolution:
+    name: low
+    width: 128
+    height: 96
+  modes:
+  - actor_only
+  - ego_only
+  - ego_actor
+  presets:
+  - full
+  - legacy_controller
+  - no_visibility
+  - no_quarter_probe
+  - no_sparse
+  - tile16
+scale:
+  conservative_background_support: true
+  scenes:
+  - 095
+  - '011'
+  - 058
+  - '024'
+  - '032'
+  - 068
+  - 086
+  - '120'
+  nuscenes_scenes:
+  - '025'
+  - '034'
+  - '050'
+  - 088
+  - '176'
+  - '189'
+  - '300'
+  - '407'
+  modes:
+  - ego_actor
+  resolution:
+    name: davis346
+    width: 346
+    height: 260
+  durations:
+  - 0.5
+  - 5.0
+  chunk: 0.1
+  complete_supported_scene: true
+real_event_benchmark:
+  manifest: data/processed/m3ed/benchmark_manifest.json
+  reconstruction_root: data/reconstructions/m3ed
+  reconstruction_step: 30000
+  resolution:
+    name: native
+    width: 1280
+    height: 720
+  window_duration: 0.05
+  calibration_thresholds:
+  - 0.02
+  - 0.05
+  - 0.1
+  - 0.2
+  - 0.3
+  methods:
+  - street_event_gs
+  - rgb_threshold_1000hz
+  - rgb_threshold_4000hz
+  - v2e_1000hz
+  - v2e_4000hz
+  - v2e_sensor_4000hz
+  - esim_1000hz
+  - esim_4000hz
+  primary_metrics:
+  - event_count_relative_error
+  - positive_ratio_absolute_error
+  - count_map.cosine
+  - voxel_grid.cosine
+  - time_surface.cosine
+  - spatial_density_js_bits
+  native_roi:
+  - 480
+  - 272
+  - 320
+  - 176
+  warmup_s: 0.1
+external_methods_not_in_current_matrix:
+  tides: the public repository contains only a README (re-implemented in experiments/baselines/tides).
+  gs2e: full code not released.

@@ -1,0 +1,24 @@
+# Round-6 sim-to-real event optical flow (registered before any round-6 result).
+# Re-uses the round-5 sim-to-real assets read-only; every key that defines them is inherited
+# from reuse_config and may not be overridden (experiments/scripts/sim2real_flow.py refuses otherwise).
+protocol_version: paper-r6-sim2real-flow-v1
+root: outputs/sim2real_flow/r6
+reuse_root: outputs/sim2real_flow/inputs_r5          # plan.json, targets/, events/ from round 5
+reuse_config: experiments/configs/paper_r5/sim2real_depth.yaml
+bins: 10                         # voxel bins over [t - window_s, t]
+protocols: [tides10x, native, budget, dense]       # tides10x = 10x camera rate (250 Hz)
+baselines: [rgb_float, esim_float, v2e_float, v2ehdr_float]
+voltmeter_protocols: [tides10x, dense]
+tides_variants: [tides_250, tidesq_250, tidesadapt_250]
+real_events_reference: true
+gate:                            # protocol validity: real events must clearly beat "no events"
+  split: dev_test
+  metric: epe
+  ratio: 0.8
+  seed: 0
+iterations: 8000
+batch: 16
+lr: 0.0003
+width: 32
+val_every: 500
+checkpoint_every: 500

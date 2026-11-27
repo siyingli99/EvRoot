@@ -1,0 +1,36 @@
+# Round-5 formal synthetic protocol (frozen before any server result is seen).
+protocol_version: paper-r5-synthetic-v1
+output_root: outputs/synthetic/r5
+inference_config: configs/inference_r5.yaml      # direct method: tol 4 us, time gate, precision fallback+guard
+reference:
+  dt: 3.90625e-6          # independent float oracle step (half of the 7.8125 us round-4 matrix step)
+  phase: 0.5              # half-step phase shift: reference grid never coincides with an RGB grid
+tolerances: [5.0e-6, 1.0e-5, 3.125e-5, 6.25e-5]
+
+main:                     # (1) numerical main comparison
+  scenes: ['011', '024', '032', '058', '068', '086', '095', '120']
+  windows: [w0, w1, w2, w3]
+  modes: [actor_only, ego_only, ego_actor]
+  resolutions: [128x96, 346x260]
+  duration: null          # window duration from experiments/configs/benchmark_manifest.yaml
+  variants: [direct, rgb_1000, rgb_4000, rgb_16000, rgb_64000, hermite_62.5, hermite_31.25,
+             esim_1000, esim_4000, v2e_1000, v2e_4000]
+
+frontier:                 # (2) quality-time frontier; run alone on its GPU
+  scenes: ['024', '032', '086', '120']
+  windows: [w0, w1]
+  modes: [ego_actor]
+  resolutions: [346x260]
+  duration: null
+  repeats: 3
+  variants: [direct_tol2, direct_tol4, direct_tol8, direct_tol16, rgb_8000, rgb_16000, rgb_32000, rgb_64000,
+             hermite_15.625, hermite_31.25, hermite_62.5]
+
+ablation:                 # (3) core ablations on development/validation scenes only
+  scenes: ['095', '011', '058']
+  windows: [w0, w1, w2, w3]
+  modes: [actor_only, ego_only, ego_actor]
+  resolutions: [128x96, 346x260]
+  duration: null
+  presets: [full, no_visibility_time_gate, no_visibility, no_quarter_probe, no_sparse_queries,
+            no_precision_fallback, no_precision_condition_guard, tile16]

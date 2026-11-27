@@ -1,0 +1,14 @@
+# Installation smoke test (NOT a paper result): one synthetic cell at 128x96, with its own dense reference.
+# Expected: direct F1@5us ~ 1.0; rgb_16000 and hermite_62.5 ~ 0.998.
+protocol_version: evroot-smoke
+output_root: outputs/smoke/synthetic
+inference_config: configs/inference_r5.yaml
+reference: {dt: 3.90625e-6, phase: 0.5}
+tolerances: [5.0e-6, 1.0e-5, 3.125e-5, 6.25e-5]
+main:
+  scenes: ['024']
+  windows: [w0]
+  modes: [ego_actor]
+  resolutions: [128x96]
+  duration: null
+  variants: [direct, rgb_16000, hermite_62.5]

@@ -1,0 +1,159 @@
+# Round-5 method config (shared by M3ED, sim-to-real and long-sequence runs).
+# event_time / renderer are copied from configs/inference_r5.yaml (tol 4 us, time gate,
+# precision fallback + condition guard). Keep the two files in sync.
+gate:
+  name: formal_evaluation
+  protocol_version: paper-r5
+  scenes:
+  - 095
+  - '011'
+  - 058
+scene:
+  checkpoint: data/checkpoints/pandaset/095/model.pth
+  scene_config: data/checkpoints/pandaset/095/config.yaml
+  motion_bundle: data/trajectories/pandaset/095
+  start_time: 1.0
+  duration: 0.15
+  near_plane: 0.1
+  far_plane: 100.0
+  frame_dt: 0.1
+  camera_interpolation: c2w_center_v1
+  pose_space: c2w
+event_camera:
+  width: 346
+  height: 260
+  contrast_positive: 0.2
+  contrast_negative: 0.2
+  luminance_epsilon: 1.0e-06
+subset:
+  real_ego_subset_dir: data/subsets/pandaset/095
+  selection_note: pre_registered_uids_not_reselected_by_f1
+  near_plane: 0.1
+  far_plane: 100.0
+attribution:
+  query_dt: 0.0005
+  dt_ref: 3.125e-05
+  min_oracle_events: 500
+  scenarios:
+  - actor_only
+  - ego_only
+  - ego_actor
+  width: 128
+  height: 96
+  duration_start: 0.02
+  duration_max: 0.15
+direct:
+  query_dt: 0.0005
+  min_query_dt: 3.125e-05
+  near_plane: 0.1
+  anchor_reconciliation: true
+  backend: analytic_fused_cuda
+oracle:
+  dt_ref: 3.125e-05
+  backend: gsplat
+renderer_backend:
+  backend: analytic_fused_cuda
+  near_plane: 0.1
+  luminance_epsilon: 1.0e-06
+  raster_mode: tiled
+  compile_projection: true
+  projection_precision: mixed
+  projection_implementation: elementwise
+  conservative_sparse_candidates: true
+  filter_large_candidates: true
+  sparse_tile_index: false
+  resident_actors: true
+  scene_device: cuda
+  fused_projection: true
+  cpu_pose_backend: numpy
+  query_cache: compact
+  tile_offsets: searchsorted
+  controller_indices: compact
+  active_depth_sort: true
+  fused_interval_control: true
+  support_policy: smooth
+  alpha_epsilon: 1.0e-05
+  transmittance_policy: smooth
+  transmittance_epsilon: 1.0e-05
+  defer_pruned_potential: true
+  name: analytic_fused_cuda
+appearance:
+  mode: full_sh
+  sh_degree: 3
+  nodes_used:
+  - Background
+  - RigidNodes
+  actor_time_protocol: uniform_frame_dt_0.1
+adaptive:
+  base_dt: 0.0005
+  min_dt: 3.125e-05
+  max_subdivision_depth: 4
+  error_ratio: 0.05
+  curve_ratio: 0.05
+  visibility_aware: false
+  midpoint_probe: true
+  midpoint_probe_mode: split_verify
+  probe_flat_ratio: 0.01
+  fail_on_unresolved: true
+  record_leaves: false
+  q_billing: rendered_pixel_area_full_frame_equivalent
+  probe_budget: split_verification_rendered_area_included_in_total_Q
+  initialization_query: report_separately_exclude_once_from_amortized_Q
+  target_mean_Q: 4.0
+  target_p95_Q: 8.0
+  unresolved_policy: abort_window
+  overflow_detection_cap: 16
+  event_cap: 4096
+  spatial_refinement: event_risk_tiles_v1
+  tile_size: 16
+  max_roi_rectangles_per_query: 4
+  roi_full_frame_threshold: 0.9
+event_time:
+  base_dt: 0.008
+  min_dt: 1.220703125e-07
+  max_subdivision_depth: 17
+  contrast_positive: 0.2
+  contrast_negative: 0.2
+  time_error_tolerance: 4.0e-06
+  error_safety_factor: 2.0
+  signal_error_ratio: 0.025
+  flat_probe_ratio: 0.008
+  quarter_probe: true
+  visibility_aware: true
+  visibility_bracket_dt: 2.0e-06
+  max_events_per_pixel: 4096
+  fail_on_unresolved: true
+  tile_size: 8
+  sparse_queries: true
+  record_leaves: false
+  max_cached_times: 64
+  fused_crossings: true
+  compile_interval_features: true
+  zero_event_guard: true
+  precision_fallback: true
+  visibility_time_gate: true
+  precision_condition_guard: true
+  floor_policy: record_and_continue   # r5c: accept+record at the time-resolution floor (after FP64 retry)
+  max_floor_accepted_pixels: 64
+  fast_endpoints: true
+  eager_take: true
+matcher:
+  formal: maximum_v2
+  cost_policy: min_total_abs_dt
+  also_record: greedy_v1
+  time_tolerance: locked
+pass_rules:
+  mean_Q_max: 4.0
+  p95_Q_max: 8.0
+  unresolved_max: 0
+  exact_dup_max: 0
+  require_clean_git: true
+output:
+  root: runs
+freeze:
+  random_subsample: false
+  noise: disabled
+  refractory: disabled
+  matcher_tolerance_locked: true
+  event_threshold_locked: true
+  gaussian_subset: pre_registered

@@ -1,0 +1,12 @@
+# Round-7 M3ED additions on the frozen round-6 scenes (registered before any round-7 result).
+protocol_version: paper-r7-m3ed-v1
+base_config: experiments/configs/paper_r6/m3ed_r6.yaml      # windows, registry, renderer budget, compare settings
+r6_root: outputs/m3ed/r6                      # selected scenes + round-6 predictions (read only)
+output_root: outputs/m3ed/r7
+# Direct-method operating points (time_error_tolerance). All reported; none selected afterwards.
+# 4 us (default, rows street_event_gs / _repro) is the synthetic-accuracy setting; real-event metrics
+# resolve ~0.25-5 ms, so looser tolerances are the matching operating points for real data.
+direct_tolerances_us: [62.5, 250, 1000]
+# TIDES robustness variants: gate at either step end (b), gate off (n), gate off + catch-up (nc).
+tides_variants: [tidesb_250, tidesn_250, tidesnc_250, tidesqn_250, tidesadaptn_250]
+fidelity_tolerances_ms: [0.25, 1.0]

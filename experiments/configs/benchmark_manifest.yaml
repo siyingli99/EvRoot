@@ -1,0 +1,260 @@
+protocol_version: paper-v1
+selection_rule: motion_quantiles_without_event_results
+duration: 0.02
+scenes:
+  068:
+    selected_actor_id: 0
+    subset_uid_hash: 8c1218f02c7aacb7ed0ededc89b4b8f109d21dbe
+    windows:
+    - id: w0
+      start: 0.02
+      duration: 0.02
+      frame_interval: 0
+      ego_motion: 10.343957636505365
+      actor_motion: 7.130018817260861
+      motion_score: 0.28460538823323767
+    - id: w1
+      start: 1.62
+      duration: 0.02
+      frame_interval: 16
+      ego_motion: 10.956721104448652
+      actor_motion: 8.836401109583669
+      motion_score: 0.8228950661233778
+    - id: w2
+      start: 3.72
+      duration: 0.02
+      frame_interval: 37
+      ego_motion: 11.50890091783366
+      actor_motion: 9.042549361474805
+      motion_score: 1.1601760760989794
+    - id: w3
+      start: 5.82
+      duration: 0.02
+      frame_interval: 58
+      ego_motion: 11.990350116975648
+      actor_motion: 9.0969083271921
+      motion_score: 1.4403371217153644
+  '011':
+    selected_actor_id: 19
+    subset_uid_hash: 00209346016142fb975027d216aa126876804385
+    windows:
+    - id: w0
+      start: 0.02
+      duration: 0.02
+      frame_interval: 0
+      ego_motion: 6.2150633335113525
+      actor_motion: 4.2041596584022045
+      motion_score: 0.059032593114265126
+    - id: w1
+      start: 2.62
+      duration: 0.02
+      frame_interval: 26
+      ego_motion: 9.566159259993574
+      actor_motion: 10.358360096579409
+      motion_score: 0.9072739299098654
+    - id: w2
+      start: 5.12
+      duration: 0.02
+      frame_interval: 51
+      ego_motion: 12.988636957015888
+      actor_motion: 11.498849950730841
+      motion_score: 1.4500827944526802
+    - id: w3
+      start: 6.82
+      duration: 0.02
+      frame_interval: 68
+      ego_motion: 13.292133184149908
+      actor_motion: 19.168849643319913
+      motion_score: 1.9741415948305274
+  '024':
+    selected_actor_id: 16
+    subset_uid_hash: 840c25e62f286c4cff81ec16ac23e0b43afb9d03
+    windows:
+    - id: w0
+      start: 4.12
+      duration: 0.02
+      frame_interval: 41
+      ego_motion: 13.961423763539692
+      actor_motion: 12.180496454238934
+      motion_score: 0.317127270612397
+    - id: w1
+      start: 3.22
+      duration: 0.02
+      frame_interval: 32
+      ego_motion: 14.107851982116687
+      actor_motion: 12.213081053923805
+      motion_score: 0.6906311671126737
+    - id: w2
+      start: 7.12
+      duration: 0.02
+      frame_interval: 71
+      ego_motion: 13.95970891462644
+      actor_motion: 12.280768966302318
+      motion_score: 0.9565432312669546
+    - id: w3
+      start: 7.82
+      duration: 0.02
+      frame_interval: 78
+      ego_motion: 14.19008461292838
+      actor_motion: 12.307393050286963
+      motion_score: 1.3865700065609032
+  '032':
+    selected_actor_id: 2
+    subset_uid_hash: efb0c65c0624892cebfed42b53454500ba702e2c
+    windows:
+    - id: w0
+      start: 7.82
+      duration: 0.02
+      frame_interval: 78
+      ego_motion: 5.565600395202656
+      actor_motion: 6.805909397080565
+      motion_score: 0.0
+    - id: w1
+      start: 5.32
+      duration: 0.02
+      frame_interval: 53
+      ego_motion: 8.317520311102301
+      actor_motion: 7.434026231057968
+      motion_score: 0.8561396907141948
+    - id: w2
+      start: 0.82
+      duration: 0.02
+      frame_interval: 8
+      ego_motion: 9.18938347604126
+      actor_motion: 8.810559073463084
+      motion_score: 1.6633727219847283
+    - id: w3
+      start: 2.22
+      duration: 0.02
+      frame_interval: 22
+      ego_motion: 10.39155999198555
+      actor_motion: 8.735182886011891
+      motion_score: 1.878169107497788
+  058:
+    selected_actor_id: 7
+    subset_uid_hash: f03937e8ed439c8f68761272769999540a762a3e
+    windows:
+    - id: w0
+      start: 0.02
+      duration: 0.02
+      frame_interval: 0
+      ego_motion: 3.469942882657051
+      actor_motion: 5.917589673772454
+      motion_score: 0.09179459522606848
+    - id: w1
+      start: 2.12
+      duration: 0.02
+      frame_interval: 21
+      ego_motion: 5.531803714111443
+      actor_motion: 6.448208186775441
+      motion_score: 1.4280202897990613
+    - id: w2
+      start: 5.62
+      duration: 0.02
+      frame_interval: 56
+      ego_motion: 4.938162937760371
+      actor_motion: 7.070267549715961
+      motion_score: 1.5342722979859333
+    - id: w3
+      start: 6.32
+      duration: 0.02
+      frame_interval: 63
+      ego_motion: 4.895255900919455
+      actor_motion: 7.350884657353189
+      motion_score: 1.6912750834191943
+  086:
+    selected_actor_id: 17
+    subset_uid_hash: a0bf81d8f160763ac7c15c9419af1454230fb487
+    windows:
+    - id: w0
+      start: 2.12
+      duration: 0.02
+      frame_interval: 21
+      ego_motion: 8.541497588157647
+      actor_motion: 12.730871555395414
+      motion_score: 0.4180111003178579
+    - id: w1
+      start: 0.02
+      duration: 0.02
+      frame_interval: 0
+      ego_motion: 5.080680251121521
+      actor_motion: 14.587577334605157
+      motion_score: 0.9353230497493054
+    - id: w2
+      start: 5.12
+      duration: 0.02
+      frame_interval: 51
+      ego_motion: 12.581430805148601
+      actor_motion: 14.288396891206553
+      motion_score: 1.6905797801225915
+    - id: w3
+      start: 7.02
+      duration: 0.02
+      frame_interval: 70
+      ego_motion: 13.23489547939964
+      actor_motion: 14.691481089685034
+      motion_score: 1.9725631042027527
+  095:
+    selected_actor_id: 11
+    subset_uid_hash: 61fad314886f6dec89225a8845db1d74ba284110
+    windows:
+    - id: w0
+      start: 7.72
+      duration: 0.02
+      frame_interval: 77
+      ego_motion: 13.757383824558856
+      actor_motion: 16.250949359964494
+      motion_score: 0.0
+    - id: w1
+      start: 5.22
+      duration: 0.02
+      frame_interval: 52
+      ego_motion: 15.262947655282833
+      actor_motion: 16.440984709188253
+      motion_score: 0.6541508003773514
+    - id: w2
+      start: 2.62
+      duration: 0.02
+      frame_interval: 26
+      ego_motion: 16.147722769528613
+      actor_motion: 17.06511406577191
+      motion_score: 1.4348561206817163
+    - id: w3
+      start: 0.02
+      duration: 0.02
+      frame_interval: 0
+      ego_motion: 16.639063358306885
+      actor_motion: 17.544102668762207
+      motion_score: 1.9707829832153334
+  '120':
+    selected_actor_id: 36
+    subset_uid_hash: eb371558fe6ecf4e37c41285461a6fb1ce3129f6
+    windows:
+    - id: w0
+      start: 3.62
+      duration: 0.02
+      frame_interval: 36
+      ego_motion: 7.92600407439749
+      actor_motion: 8.239431977272027
+      motion_score: 0.16661622194498102
+    - id: w1
+      start: 1.72
+      duration: 0.02
+      frame_interval: 17
+      ego_motion: 8.400109637295838
+      actor_motion: 7.648337741848091
+      motion_score: 0.25099443046772113
+    - id: w2
+      start: 6.32
+      duration: 0.02
+      frame_interval: 63
+      ego_motion: 8.490881465259038
+      actor_motion: 10.447692824527659
+      motion_score: 0.6791025055373722
+    - id: w3
+      start: 5.62
+      duration: 0.02
+      frame_interval: 56
+      ego_motion: 8.119896781863673
+      actor_motion: 14.419654924422554
+      motion_score: 1.1094581173742686

@@ -1,0 +1,26 @@
+# Development configuration. Promote only after the pilot passes quality/cost.
+renderer:
+  backend: analytic_fused_cuda
+  raster_mode: tiled
+  compile_projection: false
+  near_plane: 0.1
+  luminance_epsilon: 1.0e-6
+event_time:
+  base_dt: 5.0e-4
+  min_dt: 1.953125e-6
+  max_subdivision_depth: 8
+  contrast_positive: 0.2
+  contrast_negative: 0.2
+  time_error_tolerance: 1.0e-5
+  error_safety_factor: 2.0
+  signal_error_ratio: 0.025
+  flat_probe_ratio: 0.008
+  quarter_probe: true
+  visibility_aware: true
+  visibility_bracket_dt: 1.0e-5
+  max_events_per_pixel: 4096
+  fail_on_unresolved: true
+  tile_size: 8
+  sparse_queries: true
+  record_leaves: false
+  max_cached_times: 64

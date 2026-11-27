@@ -1,0 +1,9 @@
+# TIDES re-implementation (separate folder + environment). Edit on each machine, or set
+# EVENTGS_TIDES_ROOT / EVENTGS_TIDES_PYTHON.  root: relative to the repository root.
+root: experiments/baselines/tides
+python: null          # e.g. /home/<user>/miniconda3/envs/tides/bin/python ; null = current interpreter
+defaults:             # documented choices for values the paper leaves unspecified (fixed before experiments)
+  kappa_min: 0.1
+  risk_quantile: 0.99
+  b_min: 0.001
+  n_max: 64

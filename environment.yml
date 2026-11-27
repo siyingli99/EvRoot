@@ -1,0 +1,10 @@
+# conda env create -f environment.yml   (scripts/setup_env.sh does the same with your own conda channels)
+name: evroot
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - pip
+  - pip:
+      - -r requirements.txt

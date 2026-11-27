@@ -1,0 +1,4 @@
+# Machine-specific asset locations. Relative paths are relative to the repository root.
+# Environment overrides: EVENTGS_M3ED_RAW_ROOT, EVENTGS_M3ED_RAW_<SEQUENCE_UPPERCASE>=/path/file.h5
+m3ed_raw_root: data/raw/m3ed            # <root>/<sequence>/<sequence>_data.h5 and _global.pcd, _pose_gt.h5
+m3ed_raw_files: {}                      # e.g. car_urban_day_rittenhouse: /data/m3ed/car_urban_day_rittenhouse_data.h5

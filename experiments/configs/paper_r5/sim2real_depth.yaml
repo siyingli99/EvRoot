@@ -1,0 +1,32 @@
+# Round-5 formal sim-to-real depth protocol (server). Frozen before any server result.
+protocol_version: paper-r5-sim2real-depth-v1
+root: outputs/sim2real_flow/inputs_r5
+reconstructions: data/reconstructions/m3ed/{sequence}/ckpts/ckpt_29999_rank0.pt
+method_config: experiments/configs/paper_r5/method_r5.yaml
+train_sequences: [car_urban_day_penno_small_loop, car_urban_day_horse]
+test_sequences: [car_urban_day_rittenhouse]
+roi: [480, 232, 320, 256]        # native sensor pixels x y w h (no resampling)
+window_s: 0.05                   # voxel window = target spacing
+bins: 5
+contrast: 0.1
+phase_seed: 0
+dense_fps: 4000
+native_fps: 25
+protocols: [dense, budget, native]
+baselines: [rgb_float, esim_float, v2e_float]
+voltmeter: true
+real_events_reference: true
+exclusion_s: 1.0                 # distance to registered event-quality windows (and test <-> dev_test)
+lidar_max_points: 30000000
+max_depth_m: 80
+dev_test_fractions: [0.12, 0.32, 0.52, 0.72, 0.92]   # inspected in the round-5 small test -> diagnostic only
+segment_s: 0.6
+train_fractions: [0.05, 0.1, 0.125, 0.15, 0.2, 0.225, 0.25, 0.3, 0.325, 0.35, 0.4, 0.425, 0.45, 0.5, 0.525, 0.55, 0.6, 0.625, 0.65, 0.7, 0.725, 0.75, 0.8, 0.825, 0.85, 0.9, 0.925, 0.95]
+val_fractions: [0.075, 0.175, 0.275, 0.375, 0.475, 0.575, 0.675, 0.775, 0.875]            # every 4th segment of the same regular grid (disjoint from train)
+test_fractions: [0.02, 0.04, 0.06, 0.08, 0.1, 0.12, 0.14, 0.16, 0.18, 0.2, 0.22, 0.24, 0.26, 0.28, 0.3, 0.32, 0.34, 0.36, 0.38, 0.4, 0.42, 0.44, 0.46, 0.48, 0.5, 0.52, 0.54, 0.56, 0.58, 0.6, 0.62, 0.64, 0.66, 0.68, 0.7, 0.72, 0.74, 0.76, 0.78, 0.8, 0.82, 0.84, 0.86, 0.88, 0.9, 0.92, 0.94, 0.96, 0.98]
+iterations: 8000
+batch: 16
+lr: 0.0003
+width: 32
+val_every: 500
+checkpoint_every: 500

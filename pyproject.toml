@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evroot"
+version = "1.0.0"
+description = "EvRoot: events as roots of the log-brightness equation on 3D Gaussian splats"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "torch",
+  "h5py",
+  "omegaconf",
+  "pyyaml",
+  "scipy",
+  "imageio",
+  "imageio-ffmpeg",
+  "matplotlib",
+  "tqdm",
+  "Pillow",
+]
+
+[tool.setuptools.packages.find]
+include = ["evroot*"]
+
+[tool.pytest.ini_options]
+markers = [
+  "cuda: needs GPU",
+  "slow: long-running integration",
+]
+testpaths = ["tests"]

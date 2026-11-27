@@ -1,0 +1,29 @@
+# Python / build
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data and assets (see data/README.md)
+data/*
+!data/README.md
+!data/assets.sha256
+
+# Results of local runs
+outputs/
+runs/
+
+# Baselines fetched or built by scripts/setup_baselines.sh and scripts/train/reconstruct_m3ed.sh
+third_party/rpg_vid2e/
+third_party/V2CE-Toolbox/
+third_party/envs/
+third_party/gsplat/
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store

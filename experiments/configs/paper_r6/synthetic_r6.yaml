@@ -1,0 +1,32 @@
+# Round-6 synthetic protocol: ONLY what round 5 did not settle.
+#  main     : same 192 cells as round 5; adds v2e with its published HDR/log input (v2ehdr) and the
+#             TIDES re-implementation; references are REUSED from round 5 (identical dt/phase), so the
+#             new rows are directly comparable with the round-5 rows (merged in the summary).
+#  frontier : re-run completely (computes its own reference with the same dt/phase) (all variants in the same job / same exclusive GPU) because TIDES
+#             timings must be measured under the same conditions as ours and the RGB/Hermite baselines.
+protocol_version: paper-r6-synthetic-v1
+output_root: outputs/synthetic/r6
+inference_config: configs/inference_r5.yaml
+reference: {dt: 3.90625e-6, phase: 0.5}
+tolerances: [5.0e-6, 1.0e-5, 3.125e-5, 6.25e-5]
+main:
+  scenes: ['011', '024', '032', '058', '068', '086', '095', '120']
+  windows: [w0, w1, w2, w3]
+  modes: [actor_only, ego_only, ego_actor]
+  resolutions: [128x96, 346x260]
+  duration: null
+  reference_from: outputs/synthetic/r5/main      # round-5 cell directories (reference.npz + reference.json)
+  variants: [v2ehdr_1000, v2ehdr_4000, tides_16000, tides_64000, tidesq_16000, tidesadapt_16000]
+frontier:
+  scenes: ['024', '032', '086', '120']
+  windows: [w0, w1]
+  modes: [ego_actor]
+  resolutions: [346x260]
+  duration: null
+  repeats: 3
+  variants: [direct_tol2, direct_tol4, direct_tol8, direct_tol16, rgb_8000, rgb_16000, rgb_32000, rgb_64000,
+             hermite_15.625, hermite_31.25, hermite_62.5,
+             tides_8000, tides_16000, tides_32000, tides_64000, tidesq_16000, tidesq_32000, tidesadapt_8000, tidesadapt_16000]
+summary_merge:            # round-5 rows of the same cells, shown in the same tables
+  - {exp: main, root: outputs/synthetic/r5/main}
+  - {exp: ablation, root: outputs/synthetic/r5/ablation}
