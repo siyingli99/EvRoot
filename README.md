@@ -2,6 +2,8 @@
 
 **Error-controlled continuous-time event simulation in Gaussian driving scenes.**
 
+This repository contains the official code for [Events as Roots: Error-Controlled Continuous-Time Event Simulation in Gaussian Driving Scenes](https://arxiv.org/abs/2611.37103).
+
 EvRoot simulates an event camera on a scene represented by 3D Gaussians. Each event is treated as a root
 of the brightness-threshold equation L(t) − L_ref = ±C, and its time is solved directly under an explicit
 time tolerance ε_t instead of being read off densely rendered frames.
